@@ -5,6 +5,7 @@ let showTypingEffect = true;
 let dialogueHistory = [];
 let isLoading = false;
 let gameStarted = false;
+const MAX_DIALOGUE_ROUNDS = 20;
 
 // DOM元素
 const dialogueContainer = document.getElementById('dialogue');
@@ -142,6 +143,9 @@ function addUserMessage(content) {
         content: content
     });
     
+    // 限制对话历史长度，保留最近20轮对话
+    limitDialogueHistory();
+    
     // 滚动到底部
     scrollToBottom();
 }
@@ -220,6 +224,14 @@ function typewriterEffect(text, element) {
 // 滚动到底部
 function scrollToBottom() {
     dialogueContainer.scrollTop = dialogueContainer.scrollHeight;
+}
+
+// 限制对话历史长度，保留最近20轮对话
+function limitDialogueHistory() {
+    const maxMessages = MAX_DIALOGUE_ROUNDS * 2;
+    if (dialogueHistory.length > maxMessages) {
+        dialogueHistory = dialogueHistory.slice(-maxMessages);
+    }
 }
 
 // 清空对话
