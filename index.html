@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>证券执法模拟系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>证券执法模拟</h1>
+        </header>
+        
+        <main class="game-main">
+            <!-- API Key配置区域 -->
+            <div class="api-config" id="apiConfig">
+                <h2>API Key配置</h2>
+                <p>请输入您的API Key以使用游戏功能</p>
+                <form id="apiConfigForm">
+                    <div class="api-input-group">
+                        <input type="text" id="apiKeyInput" placeholder="请输入API Key" autocomplete="off">
+                        <button type="submit" id="saveApiKeyBtn">保存</button>
+                    </div>
+                    <div class="api-url-group">
+                        <label for="apiUrlInput">API地址 (可选):</label>
+                        <input type="text" id="apiUrlInput" placeholder="API地址" autocomplete="off">
+                    </div>
+                    <div class="api-clear-group">
+                        <button type="button" id="clearApiKeyBtn">清除API Key</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 开始按钮 -->
+            <div class="control-buttons" id="startSection" style="display: none;">
+                <button id="configBtn">配置API Key</button>
+            </div>
+            
+            <!-- 对话显示区域 -->
+            <div class="dialogue-container">
+                <div id="dialogue" class="dialogue-content">
+                    <!-- 对话内容将通过JavaScript动态添加 -->
+                </div>
+            </div>
+            
+            <!-- 用户输入区域 -->
+            <div class="input-container">
+                <form id="messageForm">
+                    <input type="text" id="userInput" placeholder="请输入你的对话..." autocomplete="off">
+                    <button type="submit" id="sendBtn">发送</button>
+                </form>
+            </div>
+        </main>
+        
+
+    </div>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 字体引入 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* 全局样式 */
+body {
+    font-family: 'Noto Serif SC', serif;
+    background-color: #f8f9fa;
+    color: #2c3e50;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 游戏容器 */
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #ffffff;
+    border: 1px solid #e1e8ed;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 游戏头部 */
+.game-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.game-header h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+/* 游戏主区域 */
+.game-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 对话容器 */
+.dialogue-container {
+    background-color: #ffffff;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    padding: 20px;
+    height: 500px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.dialogue-content {
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 10px;
+    font-size: 1.1rem;
+}
+
+/* 滚动条样式 */
+.dialogue-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dialogue-content::-webkit-scrollbar-track {
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.dialogue-content::-webkit-scrollbar-thumb {
+    background: #ced4da;
+    border-radius: 4px;
+}
+
+.dialogue-content::-webkit-scrollbar-thumb:hover {
+    background: #adb5bd;
+}
+
+/* 消息样式 */
+.message {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 90%;
+}
+
+/* AI消息 */
+.ai-message {
+    background-color: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    margin-right: auto;
+    color: #2c3e50;
+}
+
+/* 用户消息 */
+.user-message {
+    background-color: #f3e5f5;
+    border-right: 4px solid #9c27b0;
+    margin-left: auto;
+    text-align: right;
+    color: #2c3e50;
+}
+
+/* 消息角色标签 */
+.message-role {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.ai-message .message-role {
+    color: #1976d2;
+}
+
+.user-message .message-role {
+    color: #9c27b0;
+}
+
+/* 消息内容 */
+.message-content {
+    font-family: 'Noto Serif SC', serif;
+    line-height: 1.8;
+}
+
+/* 打字机效果光标 */
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background-color: #1976d2;
+    animation: blink 1s infinite;
+    margin-left: 3px;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+/* 输入容器 */
+.input-container {
+    background-color: #ffffff;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 表单样式 */
+#messageForm {
+    display: flex;
+    gap: 10px;
+}
+
+#userInput {
+    flex: 1;
+    padding: 12px 15px;
+    font-size: 1.1rem;
+    border: 1px solid #e1e8ed;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-family: 'Noto Serif SC', serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#userInput:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+/* 按钮样式 */
+button {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: #1976d2;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Noto Serif SC', serif;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background-color: #1565c0;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* 配置面板 */
+.config-panel {
+    background-color: #ffffff;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.config-header h3 {
+    color: #2c3e50;
+    font-size: 1.2rem;
+}
+
+.config-content {
+    padding: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+}
+
+.config-content.hidden {
+    max-height: 0;
+    padding: 0 20px;
+    overflow: hidden;
+}
+
+/* 系统提示词文本域 */
+#systemPrompt {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    border: 1px solid #e1e8ed;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-family: 'Noto Serif SC', serif;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+#systemPrompt:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+/* API配置区域 */
+.api-config {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e8ed;
+}
+
+.api-config h4 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.api-config input {
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    border: 1px solid #e1e8ed;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-family: 'Noto Serif SC', serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.api-config input:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+/* API Key配置区域样式 */
+.api-config {
+    background-color: #ffffff;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.api-config h2 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.api-config p {
+    color: #6c757d;
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+#apiConfigForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.api-input-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#apiKeyInput {
+    flex: 1;
+    min-width: 300px;
+    padding: 12px 15px;
+    font-size: 1.1rem;
+    border: 1px solid #e1e8ed;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-family: 'Noto Serif SC', serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#apiKeyInput:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+#saveApiKeyBtn {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: #1976d2;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Noto Serif SC', serif;
+    letter-spacing: 1px;
+}
+
+#saveApiKeyBtn:hover {
+    background-color: #1565c0;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.api-url-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.api-url-group label {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 0.9rem;
+    align-self: flex-start;
+}
+
+#apiUrlInput {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: 1px solid #e1e8ed;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-family: 'Noto Serif SC', serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#apiUrlInput:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+.api-clear-group {
+    margin-top: 10px;
+}
+
+#clearApiKeyBtn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: #dc3545;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Noto Serif SC', serif;
+    letter-spacing: 1px;
+}
+
+#clearApiKeyBtn:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 控制按钮 */
+.control-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.control-buttons button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.control-buttons button:hover {
+    background-color: #5a6268;
+}
+
+#configBtn {
+    background-color: #17a2b8;
+}
+
+#configBtn:hover {
+    background-color: #138496;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .game-header h1 {
+        font-size: 2rem;
+    }
+    
+    .dialogue-container {
+        height: 400px;
+    }
+    
+    .message {
+        max-width: 100%;
+    }
+    
+    #messageForm {
+        flex-direction: column;
+    }
+    
+    .control-buttons {
+        flex-direction: column;
+    }
+}
+
+/* 加载状态 */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* 选择选项样式 */
+.choices {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.choice-btn {
+    background-color: #1976d2;
+    color: #fff;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    align-self: flex-start;
+}
+
+.choice-btn:hover {
+    background-color: #1565c0;
+    transform: translateX(5px);
+}
