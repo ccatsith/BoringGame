@@ -2,9 +2,9 @@
 const config = {
     // 默认API配置
     api: {
-        url: 'https://api.qiyiguo.uk/v1/chat/completions',
+        url: 'https://hk.xn--0xv303ar5c.com/v1/chat/completions',
         key: '',
-        model: '[1000k按次计费]gemini-3.1-pro-preview',
+        model: '[反重力次]gemini-3.1-pro-high',
         temperature: 1
     },
 
